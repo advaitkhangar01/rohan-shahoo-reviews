@@ -1,0 +1,21 @@
+{
+  "name": "buildnest-nagpur-reviews",
+  "version": "1.0.0",
+  "description": "Buildnest Nagpur — Mobile-First Customer Review & Connect Experience (NFC / QR Landing Page)",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "validate": "python scripts/validate_data.py",
+    "convert-data": "python scripts/convert_excel.py"
+  },
+  "keywords": [
+    "buildnest",
+    "nagpur",
+    "architecture",
+    "interior-design",
+    "google-reviews",
+    "nfc-landing-page"
+  ],
+  "author": "Buildnest Nagpur",
+  "license": "Private"
+}
