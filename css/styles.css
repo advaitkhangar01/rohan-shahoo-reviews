@@ -587,6 +587,12 @@ input, textarea {
   border-color: var(--primary);
 }
 
+.btn-use-suggestion.copied {
+  background-color: var(--success) !important;
+  color: #FFFFFF !important;
+  border-color: var(--success) !important;
+}
+
 .suggestion-card.is-selected .btn-use-suggestion {
   background-color: var(--primary);
   color: #FFFFFF;

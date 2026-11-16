@@ -240,11 +240,12 @@
             <span class="suggestion-id">${item.id}</span>
             <span>${item.wordCount} words</span>
           </div>
-          <button type="button" class="btn-use-suggestion" data-action="select" data-id="${item.id}" aria-label="Use suggestion ${item.id}">
+          <button type="button" class="btn-use-suggestion" data-action="select" data-id="${item.id}" aria-label="Copy and open Google review">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="20 6 9 17 4 12"></polyline>
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
             </svg>
-            <span>${isSelected ? 'Selected' : 'Use This Suggestion'}</span>
+            <span>Copy &amp; Open Google Review</span>
           </button>
         </article>
       `;
@@ -252,7 +253,83 @@
   }
 
   /* --------------------------------------------------------------------------
-     4. SUGGESTION SELECTION & LIVE EDITOR
+     4. DIRECT COPY & REDIRECT TO GOOGLE REVIEWS
+     -------------------------------------------------------------------------- */
+  async function selectAndRedirectToGoogle(id, btnElement) {
+    const item = allReviews.find(r => r.id === id);
+    if (!item) return;
+
+    selectedReview = item;
+    originalReviewText = item.reviewText;
+
+    // Populate editor in background in case user navigates back
+    if (editorReviewId) editorReviewId.textContent = item.id;
+    if (editorCategoryTag) editorCategoryTag.textContent = item.category;
+    if (editorStyleTag) editorStyleTag.textContent = `Style: ${item.writingStyle}`;
+    if (reviewTextEditor) {
+      reviewTextEditor.value = item.reviewText;
+      updateEditorCounts();
+    }
+
+    // 1. Copy text to clipboard immediately
+    const textToCopy = item.reviewText;
+    let copySuccess = false;
+
+    if (navigator.clipboard && window.isSecureContext) {
+      try {
+        await navigator.clipboard.writeText(textToCopy);
+        copySuccess = true;
+      } catch (err) {
+        console.warn('[Buildnest] navigator.clipboard error:', err);
+      }
+    }
+
+    if (!copySuccess) {
+      try {
+        const tempTextarea = document.createElement('textarea');
+        tempTextarea.value = textToCopy;
+        tempTextarea.style.position = 'fixed';
+        tempTextarea.style.opacity = '0';
+        tempTextarea.style.left = '-999999px';
+        tempTextarea.style.top = '-999999px';
+        document.body.appendChild(tempTextarea);
+        tempTextarea.focus();
+        tempTextarea.select();
+        copySuccess = document.execCommand('copy');
+        document.body.removeChild(tempTextarea);
+      } catch (err) {
+        console.warn('[Buildnest] execCommand fallback failed:', err);
+      }
+    }
+
+    // 2. Mark review as used so it disappears from this device's pool
+    markReviewAsUsed(item.id);
+
+    // 3. Visual feedback on the tapped button
+    if (btnElement) {
+      btnElement.classList.add('copied');
+      btnElement.innerHTML = `
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+        <span>Copied! Opening Google...</span>
+      `;
+    }
+
+    // 4. Floating Toast Notification
+    showToast('Review copied! Opening Google Reviews...', 'success');
+
+    // 5. Open Google Reviews directly without jumping down to editor
+    setTimeout(() => {
+      const newWin = window.open(GOOGLE_REVIEW_URL, '_blank');
+      if (!newWin || newWin.closed || typeof newWin.closed === 'undefined') {
+        window.location.href = GOOGLE_REVIEW_URL;
+      }
+    }, 450);
+  }
+
+  /* --------------------------------------------------------------------------
+     4B. SUGGESTION SELECTION & LIVE EDITOR (Optional manual editing)
      -------------------------------------------------------------------------- */
   function selectSuggestion(id) {
     const item = allReviews.find(r => r.id === id);
@@ -454,19 +531,21 @@
       renderSuggestions();
     });
 
-    // Suggestion Grid delegation
+    // Suggestion Grid delegation: Tap directly copies & redirects to Google Reviews
     suggestionsGrid.addEventListener('click', (e) => {
       const selectBtn = e.target.closest('[data-action="select"]');
       if (selectBtn) {
+        e.preventDefault();
         const id = selectBtn.getAttribute('data-id');
-        selectSuggestion(id);
+        selectAndRedirectToGoogle(id, selectBtn);
         return;
       }
 
       const card = e.target.closest('.suggestion-card');
       if (card) {
         const id = card.getAttribute('data-id');
-        selectSuggestion(id);
+        const btn = card.querySelector('[data-action="select"]');
+        selectAndRedirectToGoogle(id, btn);
       }
     });
 
@@ -485,8 +564,11 @@
 
     // Sticky mobile bar button
     stickyBarBtn.addEventListener('click', () => {
-      reviewEditorSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      copyReviewText();
+      if (selectedReview) {
+        selectAndRedirectToGoogle(selectedReview.id, stickyBarBtn);
+      } else {
+        window.open(GOOGLE_REVIEW_URL, '_blank', 'noopener,noreferrer');
+      }
     });
 
     // Keyboard navigation: Escape clears search
