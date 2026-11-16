@@ -377,9 +377,8 @@
     stickyBarTitle.textContent = `${item.id}: ${item.category}`;
     mobileStickyBar.classList.add('visible');
 
-    // Smoothly scroll to editor
-    reviewEditorSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    reviewTextEditor.focus();
+    // Editor populated without scrolling
+    // (1-tap copy & redirect is default)
   }
 
   function updateEditorCounts() {

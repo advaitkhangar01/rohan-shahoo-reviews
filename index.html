@@ -35,7 +35,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
 
   <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/styles.css?v=2.2">
 
   <!-- Structured Data / Schema.org -->
   <script type="application/ld+json">
@@ -159,9 +159,9 @@
         </div>
 
         <!-- ====================================================================
-             CONFIRMATION & REVIEW EDITOR MODULE
+             CONFIRMATION & REVIEW EDITOR MODULE (Hidden for 1-Tap Experience)
              ==================================================================== -->
-        <div class="review-editor-section" id="reviewEditorSection">
+        <div class="review-editor-section" id="reviewEditorSection" style="display: none !important;">
           <div class="editor-card" id="editorCard">
             <div class="editor-header">
               <div class="editor-title-wrap">
@@ -458,7 +458,7 @@
   <!-- ========================================================================
        MOBILE STICKY BOTTOM ACTION BAR (Triggers when suggestion selected)
        ======================================================================== -->
-  <div class="mobile-sticky-bar" id="mobileStickyBar" aria-hidden="true">
+  <div class="mobile-sticky-bar" id="mobileStickyBar" aria-hidden="true" style="display: none !important;">
     <div class="sticky-bar-content">
       <div class="sticky-bar-info">
         <span class="sticky-bar-title" id="stickyBarTitle">Suggestion Selected</span>
@@ -478,8 +478,8 @@
   <div class="toast-container" id="toastContainer" aria-live="polite"></div>
 
   <!-- Application Scripts -->
-  <script src="js/review-data.js"></script>
-  <script src="js/app.js"></script>
+  <script src="js/review-data.js?v=2.2"></script>
+  <script src="js/app.js?v=2.2"></script>
 
 </body>
 </html>
