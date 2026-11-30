@@ -327,15 +327,34 @@
       copySuccess = fallbackClipboardCopy(finalText);
     }
 
+    btnCopyReview.disabled = false;
+    if (copyBtnText) copyBtnText.textContent = 'Copy Again';
+
+    // Ensure Continue to Google Reviews button is rendered and visible
+    if (btnContinueGoogle) {
+      btnContinueGoogle.style.display = 'inline-flex';
+    }
+
     if (!copySuccess) {
-      btnCopyReview.disabled = false;
-      copyBtnText.textContent = 'Copy Review';
       if (fallbackCopyCard) fallbackCopyCard.style.display = 'block';
-      showToast('Automatic copy was blocked. Please select the text manually.', 'warning');
+      showToast('Automatic copy was blocked. Please select the text manually, then click Continue.', 'warning', 5000);
+      if (editorStatusBanner) {
+        editorStatusBanner.className = 'editor-status-banner';
+        editorStatusBanner.style.display = 'flex';
+        if (statusTitle) statusTitle.textContent = 'Copy text manually';
+        if (statusDesc) statusDesc.textContent = 'Clipboard access was blocked. Please select and copy your text above, then click Continue to Google Reviews.';
+      }
       return;
     }
 
-    // Step 2: Atomic backend consumption in PostgreSQL
+    // Step 2: Show immediate copy success
+    onCopySuccess(finalText);
+
+    // Step 3: Record backend usage in PostgreSQL asynchronously (decoupled so DB latency or failure never blocks redirect)
+    recordUsageAsync(reviewCode);
+  }
+
+  async function recordUsageAsync(reviewCode) {
     try {
       const res = await fetch(`${API_BASE}/${encodeURIComponent(reviewCode)}/use`, {
         method: 'POST',
@@ -348,20 +367,16 @@
       const data = await res.json();
 
       if (res.status === 200 && data.success) {
-        // Successfully consumed suggestion
-        onCopySuccess(finalText, 'Review text copied! Proceed to Google Reviews to paste and share your feedback.');
         consumeSuggestionLocally(reviewCode);
       } else if (res.status === 409) {
         // Concurrency conflict: claimed by another visitor
         onCopyConflict(reviewCode);
       } else {
         // Unexpected server response
-        onCopyDegraded(data.message || 'Text copied to clipboard.');
+        onCopyDegraded(data.message || 'Review copied to clipboard.');
       }
     } catch (netErr) {
       console.error('[Buildnest] Error recording usage to server:', netErr);
-      // Section 8: "If the clipboard copy succeeds but the database request fails,
-      // inform the customer that the text was copied but the usage record could not be saved."
       onCopyDegraded('Review copied to clipboard. (Usage record could not be synced).');
     }
   }
@@ -416,7 +431,7 @@
   }
 
   function onCopyDegraded(message) {
-    showToast(message, 'info');
+    showToast(message, 'warning');
 
     if (editorStatusBanner) {
       editorStatusBanner.className = 'editor-status-banner';
@@ -479,6 +494,14 @@
     // Copy Review button
     if (btnCopyReview) {
       btnCopyReview.addEventListener('click', handleCopyWorkflow);
+    }
+
+    // Continue to Google Reviews button
+    if (btnContinueGoogle) {
+      btnContinueGoogle.addEventListener('click', (e) => {
+        e.preventDefault();
+        window.location.assign(GOOGLE_REVIEW_URL);
+      });
     }
 
     // Category "All Suggestions" pill
