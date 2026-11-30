@@ -3,7 +3,7 @@ module.exports = {
     {
       name: 'buildnest-review',
       script: 'src/server.js',
-      cwd: '/var/www/buildnest-review',
+      cwd: __dirname,
       instances: 1,
       exec_mode: 'fork',
       autorestart: true,

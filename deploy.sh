@@ -7,7 +7,7 @@
 
 set -e
 
-APP_DIR="/var/www/buildnest-review"
+APP_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 APP_NAME="buildnest-review"
 
 echo "=========================================================="
