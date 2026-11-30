@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 56" width="240" height="56" fill="none">
+  <defs>
+    <linearGradient id="bnTeal" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F5C69"/>
+      <stop offset="100%" stop-color="#0A3E47"/>
+    </linearGradient>
+    <linearGradient id="bnBronze" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#C48554"/>
+      <stop offset="100%" stop-color="#A66B3D"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Architectural Mark: Nested Geometric Nest & Roofline Structure -->
+  <g transform="translate(6, 6)">
+    <!-- Outer Arch Frame -->
+    <rect x="2" y="2" width="40" height="40" rx="10" stroke="url(#bnTeal)" stroke-width="2.5" fill="#FCFBF9"/>
+    <!-- Diagonal Geometric Rafters -->
+    <path d="M10 32 L22 12 L34 32" stroke="url(#bnTeal)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M15 32 L22 20 L29 32" stroke="url(#bnBronze)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Central Golden Nest Keystone -->
+    <circle cx="22" cy="27" r="2.8" fill="url(#bnBronze)"/>
+    <line x1="8" y1="36" x2="36" y2="36" stroke="url(#bnTeal)" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Typography -->
+  <text x="60" y="31" font-family="'Montserrat', sans-serif" font-size="22" font-weight="700" letter-spacing="1.2" fill="#0F5C69">BUILDNEST</text>
+  <text x="61" y="44" font-family="'Jost', sans-serif" font-size="9.5" font-weight="500" letter-spacing="2.8" fill="#A66B3D">NAGPUR | ARCHITECTURE</text>
+</svg>

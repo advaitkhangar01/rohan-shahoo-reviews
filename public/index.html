@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+
+  <title>Share Your Feedback | Buildnest Nagpur</title>
+  <meta name="description" content="Share your genuine feedback for Buildnest Nagpur. Choose a review suggestion, personalize it, and copy it to Google Reviews.">
+  <meta name="theme-color" content="#0F5C69">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png">
+  <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png">
+
+  <!-- Google Fonts: Montserrat (Headings) & Jost (Body) per Buildnest Brand Kit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ========================================================================
+       1. BRAND HEADER
+       ======================================================================== -->
+  <header class="site-header" role="banner">
+    <div class="container header-container">
+      <a href="https://buildnestnagpur.com" class="header-brand" aria-label="Buildnest Nagpur Home">
+        <img src="assets/images/logo.png" alt="Buildnest Logo" class="header-logo" width="145" height="38" onerror="this.onerror=null; this.src='assets/logo.svg';">
+        <div class="header-brand-text">
+          <span class="header-title">Buildnest</span>
+          <span class="header-tagline">Nagpur | Architecture &amp; Interiors</span>
+        </div>
+      </a>
+
+      <a href="https://g.page/r/CSkRBiOxGWLrEBM/review" target="_blank" rel="noopener noreferrer" class="btn-header-google" aria-label="Write a review directly on Google">
+        <!-- Google Multi-color G -->
+        <svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+          <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+          <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+          <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+        </svg>
+        <span class="btn-text">Write on Google</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="mainContent">
+
+    <!-- ========================================================================
+         2. WELCOME SECTION
+         ======================================================================== -->
+    <section class="welcome-section" aria-labelledby="welcomeHeading">
+      <div class="container">
+        <div class="welcome-content">
+          <span class="welcome-eyebrow">Client Feedback</span>
+          <h1 id="welcomeHeading" class="welcome-title">Your Experience Matters.</h1>
+          <p class="welcome-desc">
+            Thank you for connecting with Buildnest. Choose a suggestion that reflects your experience and share your feedback on Google.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         3. REVIEW CUSTOMIZATION & COPY WORKFLOW MODULE
+         (Appears when a suggestion is selected)
+         ======================================================================== -->
+    <section class="editor-section" id="editorSection" aria-label="Edit and Copy Review" style="display: none;">
+      <div class="container">
+        <div class="editor-card" id="editorCard">
+          <div class="editor-top-bar">
+            <div class="editor-meta">
+              <span class="editor-tag" id="editorCategoryTag">Overall experience</span>
+              <span class="editor-code" id="editorReviewCode">BN-REV-001</span>
+            </div>
+            <button type="button" class="btn-editor-close" id="btnCancelEdit" aria-label="Close review editor">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+
+          <div class="editor-instructions">
+            <p><strong>Personalize your feedback:</strong> Feel free to edit the wording to match your authentic experience before copying.</p>
+          </div>
+
+          <div class="editor-textarea-wrapper">
+            <label for="reviewEditorInput" class="sr-only">Edit review text</label>
+            <textarea id="reviewEditorInput" class="editor-textarea" rows="4" placeholder="Edit your review here..."></textarea>
+          </div>
+
+          <div class="editor-actions-bar">
+            <div class="editor-counts">
+              <span id="wordCountLabel">0 words</span>
+              <span class="count-separator">&bull;</span>
+              <span id="charCountLabel">0 chars</span>
+            </div>
+            <button type="button" class="btn-reset-text" id="btnResetEditor">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                <path d="M3 3v5h5"></path>
+              </svg>
+              <span>Reset text</span>
+            </button>
+          </div>
+
+          <!-- Status Notice Area -->
+          <div class="editor-status-banner" id="editorStatusBanner" style="display: none;" role="status">
+            <svg class="status-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+            <div class="status-text-wrap">
+              <strong id="statusTitle">Review text copied to clipboard!</strong>
+              <p id="statusDesc">You can now proceed to Google Reviews to paste and share your thoughts.</p>
+            </div>
+          </div>
+
+          <!-- Primary Workflow Buttons -->
+          <div class="editor-buttons-group">
+            <button type="button" class="btn-copy-review" id="btnCopyReview">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span id="copyBtnText">Copy Review</span>
+            </button>
+
+            <a href="https://g.page/r/CSkRBiOxGWLrEBM/review" target="_blank" rel="noopener noreferrer" class="btn-continue-google" id="btnContinueGoogle" style="display: none;">
+              <span>Continue to Google Reviews</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+              </svg>
+            </a>
+          </div>
+
+          <!-- Manual copy fallback box (hidden unless clipboard API fails) -->
+          <div class="fallback-copy-card" id="fallbackCopyCard" style="display: none;">
+            <p><strong>Manual Copy:</strong> Tap inside the box above, select all text and tap Copy. Once copied, click Continue to Google Reviews.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         4. REVIEW SUGGESTIONS LIST SECTION
+         ======================================================================== -->
+    <section class="suggestions-section" aria-label="Review Suggestions List">
+      <div class="container">
+        <!-- Category Filter Pills -->
+        <div class="category-filter-container">
+          <nav class="category-filter-nav" id="categoryNav" aria-label="Filter suggestions by category">
+            <!-- Dynamically populated from API: GET /api/reviews/categories -->
+            <button type="button" class="category-pill active" data-category="all">
+              <span>All Suggestions</span>
+              <span class="pill-count" id="allCountBadge">...</span>
+            </button>
+          </nav>
+        </div>
+
+        <!-- Available count bar -->
+        <div class="available-bar">
+          <span class="available-count-text" id="availableCountText">Loading available suggestions...</span>
+        </div>
+
+        <!-- Suggestions Grid -->
+        <div class="suggestions-grid" id="suggestionsGrid">
+          <!-- Populated from API: GET /api/reviews -->
+          <div class="loading-state" id="loadingState">
+            <div class="spinner"></div>
+            <p>Fetching suggestions from Buildnest...</p>
+          </div>
+        </div>
+
+        <!-- Empty State (When all suggestions in category are consumed) -->
+        <div class="empty-state" id="emptyState" style="display: none;">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="8" y1="12" x2="16" y2="12"></line>
+          </svg>
+          <h3>No suggestions available in this category</h3>
+          <p>You can choose another category above or write your own feedback directly on Google.</p>
+          <a href="https://g.page/r/CSkRBiOxGWLrEBM/review" target="_blank" rel="noopener noreferrer" class="btn-write-google-direct">
+            <span>Write Review on Google</span>
+          </a>
+        </div>
+
+        <!-- Write Your Own Feedback Banner -->
+        <div class="write-own-card">
+          <div class="write-own-content">
+            <h3>Prefer to write entirely in your own words?</h3>
+            <p>You can skip suggestions and draft your review directly on Buildnest's Google page.</p>
+          </div>
+          <a href="https://g.page/r/CSkRBiOxGWLrEBM/review" target="_blank" rel="noopener noreferrer" class="btn-write-own">
+            <span>Write Own Review on Google</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+              <polyline points="15 3 21 3 21 9"></polyline>
+              <line x1="10" y1="14" x2="21" y2="3"></line>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         5. STAY CONNECTED SECTION
+         ======================================================================== -->
+    <section class="connect-section" aria-labelledby="connectHeading">
+      <div class="container">
+        <header class="section-heading-wrap">
+          <span class="section-eyebrow">Connect</span>
+          <h2 id="connectHeading" class="section-title">Stay Connected With Buildnest</h2>
+          <p class="section-subtitle">Explore our projects, follow our updates, or chat directly with our studio team.</p>
+        </header>
+
+        <div class="connect-grid">
+          <!-- 1. Google Reviews -->
+          <a href="https://g.page/r/CSkRBiOxGWLrEBM/review" target="_blank" rel="noopener noreferrer" class="connect-item google" aria-label="Review Buildnest on Google">
+            <div class="connect-icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/>
+                <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/>
+              </svg>
+            </div>
+            <span class="connect-label">Review Us</span>
+            <span class="connect-name">Google Reviews</span>
+          </a>
+
+          <!-- 2. Facebook -->
+          <a href="https://www.facebook.com/profile.php?id=61591824793874" target="_blank" rel="noopener noreferrer" class="connect-item facebook" aria-label="Buildnest on Facebook">
+            <div class="connect-icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+              </svg>
+            </div>
+            <span class="connect-label">Find Us</span>
+            <span class="connect-name">Facebook</span>
+          </a>
+
+          <!-- 3. Instagram -->
+          <a href="https://www.instagram.com/buildnest_nagpur/" target="_blank" rel="noopener noreferrer" class="connect-item instagram" aria-label="Buildnest on Instagram">
+            <div class="connect-icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+            </div>
+            <span class="connect-label">Follow Us</span>
+            <span class="connect-name">Instagram</span>
+          </a>
+
+          <!-- 4. WhatsApp -->
+          <a href="https://api.whatsapp.com/send/?phone=919424708016&text=Hi+Architect+Rohan+Shahoo%2C+I+want+to+discuss+building+my+home+in+Nagpur.&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" class="connect-item whatsapp" aria-label="Chat with Buildnest on WhatsApp">
+            <div class="connect-icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+              </svg>
+            </div>
+            <span class="connect-label">Chat With Us</span>
+            <span class="connect-name">WhatsApp</span>
+          </a>
+
+          <!-- 5. YouTube -->
+          <a href="https://youtube.com/@buildnest_nagpur?si=0qtTGVxOBud0SGtX" target="_blank" rel="noopener noreferrer" class="connect-item youtube" aria-label="Subscribe to Buildnest on YouTube">
+            <div class="connect-icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+              </svg>
+            </div>
+            <span class="connect-label">Subscribe</span>
+            <span class="connect-name">YouTube</span>
+          </a>
+
+          <!-- 6. Website -->
+          <a href="https://buildnestnagpur.com" target="_blank" rel="noopener noreferrer" class="connect-item website" aria-label="Visit Buildnest Official Website">
+            <div class="connect-icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="2" y1="12" x2="22" y2="12"></line>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+              </svg>
+            </div>
+            <span class="connect-label">Visit Us</span>
+            <span class="connect-name">Website</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================================
+         6. STUDIO ADDRESS SECTION
+         ======================================================================== -->
+    <section class="studio-section" aria-labelledby="studioHeading">
+      <div class="container">
+        <div class="studio-card">
+          <div class="studio-img-wrap">
+            <img src="assets/images/about_detail.webp" alt="Buildnest Studio Nagpur" class="studio-photo" loading="lazy">
+          </div>
+          <div class="studio-info-wrap">
+            <span class="section-eyebrow">Studio Location</span>
+            <h2 id="studioHeading" class="studio-title">Visit Our Studio</h2>
+            <address class="studio-address">
+              Panchtara Society, Plot No. 8, behind Orivision Hospital, Panchtara Housing Society Layout, New Narendra Nagar, Manish Nagar, Somalwada, Nagpur, Maharashtra 440015.
+            </address>
+
+            <div class="studio-links-row">
+              <a href="https://www.google.com/maps/search/?api=1&query=Plot+No.+8%2C+Panchtara+Society%2C+Behind+Orivision+Hospital%2C+Manish+Nagar%2C+Somalwada%2C+Nagpur+%E2%80%93+440015" target="_blank" rel="noopener noreferrer" class="btn-studio-map">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="3 11 22 2 13 21 11 13 3 11"></polygon>
+                </svg>
+                <span>Google Maps</span>
+              </a>
+
+              <a href="https://api.whatsapp.com/send/?phone=919424708016&text=Hi+Architect+Rohan+Shahoo%2C+I+want+to+discuss+building+my+home+in+Nagpur.&type=phone_number&app_absent=0" target="_blank" rel="noopener noreferrer" class="btn-studio-whatsapp">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+                </svg>
+                <span>WhatsApp</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       7. FOOTER
+       ======================================================================== -->
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-container">
+      <div class="footer-brand">
+        <span class="footer-logo-text">BUILDNEST</span>
+        <span class="footer-tagline">Architecture &bull; Interior Design &bull; Construction</span>
+      </div>
+
+      <p class="footer-notice">
+        This feedback touchpoint is provided for genuine clients of Buildnest Nagpur. All reviews are submitted independently by clients on their personal Google accounts.
+      </p>
+
+      <p class="footer-copyright">
+        &copy; <span id="currentYear">2026</span> Buildnest Nagpur. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Toast Notification System -->
+  <div class="toast-mount" id="toastMount" aria-live="polite"></div>
+
+  <!-- Vanilla JS Application -->
+  <script src="js/app.js"></script>
+
+</body>
+</html>
