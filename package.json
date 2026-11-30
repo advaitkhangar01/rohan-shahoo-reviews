@@ -7,8 +7,7 @@
     "start": "node src/server.js",
     "dev": "node src/server.js",
     "test": "node scripts/test_app.js",
-    "import-reviews": "node scripts/import-reviews.js",
-    "validate": "python scripts/validate_data.py"
+    "import-reviews": "node scripts/import-reviews.js"
   },
   "dependencies": {
     "cors": "^2.8.5",
